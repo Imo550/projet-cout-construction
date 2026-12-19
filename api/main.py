@@ -28,6 +28,7 @@ from pathlib import Path
 import pandas as pd
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 
 MODEL_DIR = Path(os.getenv("MODEL_DIR", Path(__file__).resolve().parent / "model"))
@@ -205,7 +206,7 @@ def estimate(d: Demande):
         modele={"nom": meta.get("nom_run"), "version": meta.get("version"),
                 "erreur_moyenne_test_pct": meta.get("test_MAPE_pct")},
     )
-from fastapi.responses import RedirectResponse
+
 
 
 @app.get("/", include_in_schema=False)
