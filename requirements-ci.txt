@@ -11,3 +11,7 @@ flaml[automl]
 dvc
 pytest
 ruff
+fastapi
+httpx
+uvicorn
+flask

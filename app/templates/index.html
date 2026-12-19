@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coût de construction au Maroc — estimateur</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Combien coûte la construction de ma maison&nbsp;?</h1>
+    <p class="sous-titre">Estimation du coût de construction au m² dans 70 villes du Maroc,
+      à partir des données officielles du ministère de l'Habitat.</p>
+  </div>
+</header>
+
+<main class="wrap grille">
+  <!-- ======================= Formulaire ======================= -->
+  <section class="carte">
+    <h2>Votre projet</h2>
+    <form method="post" id="formulaire">
+      <label>Région
+        <select id="region" required></select>
+      </label>
+      <label>Ville
+        <select name="ville" id="ville" required></select>
+      </label>
+      <label>Type de construction
+        <select name="type" id="type" required></select>
+      </label>
+      <label>Standing
+        <select name="standing" id="standing" required></select>
+      </label>
+      <label>Surface construite (m²)
+        <input type="number" name="surface_m2" min="21" max="5000" step="1" required
+               value="{{ form.get('surface_m2', 200) }}">
+      </label>
+      <label>Année <span class="discret">(facultatif : par défaut, l'année prochaine)</span>
+        <input type="number" name="annee" min="2024" max="2028" step="1"
+               value="{{ form.get('annee', '') }}" placeholder="automatique">
+      </label>
+      <button type="submit">Estimer le coût</button>
+    </form>
+    {% if erreur %}<p class="erreur">⚠ {{ erreur }}</p>{% endif %}
+  </section>
+
+  <!-- ======================= Résultat ======================= -->
+  <section class="carte resultat">
+    {% if resultat %}
+      {% set r = resultat %}
+      <h2>{{ r.type }} · {{ r.standing }} · {{ r.ville }}</h2>
+      <p class="discret">{{ r.region }} — {{ r.surface_m2|round|int }} m² — estimation pour {{ r.annee_estimee }}</p>
+
+      <div class="chiffre-cle">
+        <span class="montant">{{ r.cout_total_dh|dh }} DH</span>
+        <span class="fourchette">entre {{ r.fourchette_total_dh[0]|dh }} et {{ r.fourchette_total_dh[1]|dh }} DH</span>
+      </div>
+
+      <div class="indicateurs">
+        <div><strong>{{ r.cout_m2_dh|dh }} DH/m²</strong><span>coût estimé au m²</span></div>
+        <div><strong>{{ "%+.1f"|format(r.hausse_annuelle_prevue_pct)|replace(".", ",") }} %</strong><span>hausse annuelle prévue</span></div>
+        <div><strong>{{ r.derniere_valeur_publiee.cout_m2_dh|dh }} DH/m²</strong>
+             <span>dernier chiffre officiel ({{ r.derniere_valeur_publiee.annee }})</span></div>
+      </div>
+      {% if r.extrapolation %}
+        <p class="avertissement">Année éloignée des dernières données publiées : la hausse prévue est
+          appliquée plusieurs années de suite, l'estimation est donc moins sûre (fourchette élargie).</p>
+      {% endif %}
+
+      <h3>Répartition par corps de métier</h3>
+      <div class="deux-colonnes">
+        <div class="graphique"><canvas id="repartition"></canvas></div>
+        <table>
+          <thead><tr><th>Poste</th><th>Part</th><th>Montant</th></tr></thead>
+          <tbody>
+          {% for p in r.repartition|sort(attribute='part_pct', reverse=True) %}
+            <tr><td>{{ p.corps_metier }}</td><td>{{ "%.1f"|format(p.part_pct)|replace(".", ",") }} %</td><td>{{ p.cout_dh|dh }} DH</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if comparaison|length > 1 %}
+        <h3>Même projet dans les autres villes de la région (DH/m²)</h3>
+        <div class="graphique large"><canvas id="comparaison"></canvas></div>
+      {% endif %}
+
+      <p class="discret petit">Modèle : {{ r.modele.nom }} (version {{ r.modele.version }}) ·
+        erreur moyenne mesurée sur 2023-2024 : {{ "%.1f"|format(r.modele.erreur_moyenne_test_pct or 0)|replace(".", ",") }} %.
+        Estimation indicative du coût de construction seul : hors terrain, honoraires
+        (architecte, bureau d'études) et autorisations.</p>
+    {% else %}
+      <h2>Votre estimation</h2>
+      <p class="discret">Choisissez une ville, un type de construction, un standing et une surface,
+        puis cliquez sur « Estimer le coût ».</p>
+      <ul class="discret">
+        <li>Coût total et fourchette d'incertitude</li>
+        <li>Répartition par corps de métier (gros œuvre, électricité…)</li>
+        <li>Comparaison avec les autres villes de la région</li>
+      </ul>
+    {% endif %}
+  </section>
+</main>
+
+<footer class="wrap discret petit">
+  Données : ministère de l'Aménagement du territoire national, de l'Urbanisme, de l'Habitat et de la
+  Politique de la ville (MATNUHPV), portail data.gov.ma, licence ODbL. Projet étudiant EMSI.
+</footer>
+
+<script>
+  // ---------- listes déroulantes dépendantes (seulement les combinaisons publiées) ----------
+  const OPTIONS = {{ options|tojson }};
+  const CHOIX = {{ {"ville": form.get('ville'), "type": form.get('type'), "standing": form.get('standing')}|tojson }};
+  const ORDRE_STANDING = {{ standings|tojson }};
+  const $ = id => document.getElementById(id);
+
+  function remplir(select, valeurs, choisi) {
+    select.innerHTML = "";
+    for (const v of valeurs) {
+      const o = new Option(v, v);
+      if (v === choisi) o.selected = true;
+      select.add(o);
+    }
+  }
+  function regionDe(ville) {
+    for (const [r, villes] of Object.entries(OPTIONS.villes_par_region)) if (villes.includes(ville)) return r;
+  }
+  function majVilles() {
+    remplir($("ville"), OPTIONS.villes_par_region[$("region").value] || [], CHOIX.ville);
+    majTypes();
+  }
+  function majTypes() {
+    const combos = OPTIONS.combinaisons_par_ville[$("ville").value] || [];
+    remplir($("type"), [...new Set(combos.map(c => c.type))], CHOIX.type);
+    majStandings();
+  }
+  function majStandings() {
+    const combos = OPTIONS.combinaisons_par_ville[$("ville").value] || [];
+    const dispo = combos.filter(c => c.type === $("type").value).map(c => c.standing);
+    remplir($("standing"), ORDRE_STANDING.filter(s => dispo.includes(s)), CHOIX.standing);
+  }
+  remplir($("region"), Object.keys(OPTIONS.villes_par_region), regionDe(CHOIX.ville));
+  $("region").onchange = () => { CHOIX.ville = null; majVilles(); };
+  $("ville").onchange = majTypes;
+  $("type").onchange = majStandings;
+  majVilles();
+
+  // ---------- graphiques ----------
+  {% if resultat %}
+  const postes = {{ resultat.repartition|tojson }};
+  new Chart($("repartition"), {
+    type: "doughnut",
+    data: { labels: postes.map(p => p.corps_metier),
+            datasets: [{ data: postes.map(p => p.part_pct) }] },
+    options: { plugins: { legend: { display: false },
+               tooltip: { callbacks: { label: c => ` ${c.label} : ${c.raw} %` } } } }
+  });
+  {% if comparaison|length > 1 %}
+  const comp = {{ comparaison|tojson }};
+  const villeChoisie = {{ resultat.ville|tojson }};
+  new Chart($("comparaison"), {
+    type: "bar",
+    data: { labels: comp.map(c => c.ville),
+            datasets: [{ data: comp.map(c => c.cout_m2),
+                         backgroundColor: comp.map(c => c.ville === villeChoisie ? "#b5472d" : "#9fb8ad") }] },
+    options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { beginAtZero: false, title: { display: true, text: "DH/m²" } } } }
+  });
+  {% endif %}
+  {% endif %}
+</script>
+</body>
+</html>

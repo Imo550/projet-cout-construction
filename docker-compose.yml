@@ -1,0 +1,30 @@
+# Lance l'API et l'application web ensemble :
+#   docker compose up --build
+# puis http://localhost:5000 (application) et http://localhost:8000/docs (API)
+# La clé d'API est lue dans le fichier .env (voir .env.example).
+
+services:
+  api:
+    build: ./api
+    environment:
+      API_KEY: ${API_KEY:?Définis API_KEY dans le fichier .env}
+      CORS_ORIGINS: http://localhost:5000
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  web:
+    build: ./app
+    environment:
+      API_URL: http://api:8000          # nom du service « api » dans le réseau Docker
+      API_KEY: ${API_KEY}
+    ports:
+      - "5000:5000"
+    depends_on:
+      api:
+        condition: service_healthy

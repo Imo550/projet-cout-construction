@@ -1,0 +1,9 @@
+# Dépendances de l'API (image Docker)
+fastapi
+uvicorn[standard]
+pandas
+numpy
+scikit-learn
+cloudpickle
+mlflow-skinny>=3.0     # chargement du modèle au format MLflow, sans le serveur ni l'interface
+flaml[automl]          # nécessaire si le modèle en production est un modèle FLAML

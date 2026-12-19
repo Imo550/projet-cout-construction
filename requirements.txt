@@ -17,6 +17,12 @@ flaml[automl]
 # --- Pipeline MLOps ---
 dvc
 prefect
+# --- API ---
+fastapi
+uvicorn[standard]
+httpx             # client de test de l'API
+flask             # application web
+gunicorn          # serveur web de production (Linux / Docker)
 # --- Qualité ---
 pytest
 ruff

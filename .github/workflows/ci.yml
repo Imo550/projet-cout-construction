@@ -5,6 +5,8 @@
 # Job 2 « pipeline » : seulement si le job 1 réussit
 #   reconstruit TOUT le pipeline depuis le portail data.gov.ma (dvc repro),
 #   applique la règle de qualité (src/quality_gate.py) → CI rouge si le modèle est refusé,
+#   exporte le modèle, construit l'image Docker de l'API et la teste (santé, estimation, clé),
+#   puis lance l'API + le site web avec docker compose et vérifie une estimation de bout en bout,
 #   publie un résumé et les résultats en artefacts.
 # Il tourne aussi automatiquement le 2 de chaque mois (nouvelles données éventuelles)
 # et peut être lancé à la main (onglet Actions → « Run workflow »).
@@ -42,7 +44,7 @@ jobs:
         run: pip install -r requirements-ci.txt
 
       - name: Lint (ruff)
-        run: ruff check src flows tests
+        run: ruff check src flows tests api app
 
       - name: Tests unitaires (pytest)
         run: pytest -q tests
@@ -69,6 +71,38 @@ jobs:
 
       - name: Règle de qualité
         run: python src/quality_gate.py --resume "$GITHUB_STEP_SUMMARY"
+
+      - name: Exporter le modèle pour l'API
+        run: python src/export_model.py --alias champion
+
+      - name: Construire l'image Docker de l'API
+        run: docker build -t cout-construction-api:${{ github.sha }} api
+
+      - name: Tester le conteneur (smoke test)
+        run: |
+          docker run -d --name api -p 8000:8000 -e API_KEY=cle-ci cout-construction-api:${{ github.sha }}
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 2; done
+          echo
+          VILLE=$(curl -s localhost:8000/options | python -c "import sys,json; o=json.load(sys.stdin)['combinaisons_par_ville']; v=next(iter(o)); print(json.dumps({'ville': v, **o[v][0], 'surface_m2': 150}))")
+          echo "Demande : $VILLE"
+          curl -sf -X POST localhost:8000/estimate -H "X-API-Key: cle-ci" -H "Content-Type: application/json" -d "$VILLE"
+          echo
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:8000/estimate -H 'Content-Type: application/json' -d "$VILLE")" = "401"
+          docker logs api | tail -5
+          docker rm -f api
+
+      - name: Tester l'API et le site web ensemble (docker compose)
+        run: |
+          echo "API_KEY=cle-ci" > .env
+          docker compose up -d --build
+          for i in $(seq 1 40); do curl -sf localhost:5000/health && break; sleep 3; done
+          echo
+          curl -sf localhost:5000/ | grep -q "Votre projet"
+          FORM=$(curl -s localhost:8000/options | python -c "import sys,json,urllib.parse; o=json.load(sys.stdin)['combinaisons_par_ville']; v=next(iter(o)); print(urllib.parse.urlencode({'ville': v, **o[v][0], 'surface_m2': 150}))")
+          echo "Formulaire : $FORM"
+          curl -sf -X POST localhost:5000/ -d "$FORM" | grep -q "DH/m²"
+          echo "Estimation affichée par le site : OK"
+          docker compose down
 
       - name: Publier les résultats
         if: always()

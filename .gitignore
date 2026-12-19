@@ -3,13 +3,18 @@
 __pycache__/
 *.pyc
 .env
-# Données (versionnées plus tard avec DVC, pas avec Git)
+
+# Données : versionnées avec DVC (DVC ajoute ses propres .gitignore dans data/)
+
 # Expériences / artefacts
+mlflow.db
 mlruns/
 mlartifacts/
 *.pkl
 *.joblib
+
+# Modèle exporté pour l'API (régénéré par src/export_model.py et par la CI)
+api/model/
+
 # Notebooks
 .ipynb_checkpoints/
-mlflow.db
-mlruns/
