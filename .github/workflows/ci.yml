@@ -1,0 +1,83 @@
+# Intégration continue du projet « coût de construction »
+#
+# Job 1 « qualite-code » : à chaque push / pull request
+#   ruff (style + bugs probables) puis pytest (tests unitaires).
+# Job 2 « pipeline » : seulement si le job 1 réussit
+#   reconstruit TOUT le pipeline depuis le portail data.gov.ma (dvc repro),
+#   applique la règle de qualité (src/quality_gate.py) → CI rouge si le modèle est refusé,
+#   publie un résumé et les résultats en artefacts.
+# Il tourne aussi automatiquement le 2 de chaque mois (nouvelles données éventuelles)
+# et peut être lancé à la main (onglet Actions → « Run workflow »).
+
+name: CI - prévision coût de construction
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 2 * *"
+
+env:
+  PYTHONUTF8: "1"
+  MLFLOW_DISABLE_TELEMETRY: "true"
+  DO_NOT_TRACK: "1"
+
+jobs:
+  qualite-code:
+    name: Qualité du code (ruff + pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Installer les dépendances
+        run: pip install -r requirements-ci.txt
+
+      - name: Lint (ruff)
+        run: ruff check src flows tests
+
+      - name: Tests unitaires (pytest)
+        run: pytest -q tests
+
+  pipeline:
+    name: Pipeline complet + règle de qualité
+    needs: qualite-code
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Installer les dépendances
+        run: pip install -r requirements-ci.txt
+
+      - name: Reconstruire le pipeline depuis data.gov.ma (dvc repro)
+        run: dvc repro
+
+      - name: Règle de qualité
+        run: python src/quality_gate.py --resume "$GITHUB_STEP_SUMMARY"
+
+      - name: Publier les résultats
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultats-pipeline
+          path: |
+            results/*.json
+            results/*.csv
+            data/processed/rapport_nettoyage.json
+            docs/inspection_donnees.md
+          if-no-files-found: warn

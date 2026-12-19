@@ -1,0 +1,16 @@
+# Paramètres du pipeline (lus par dvc.yaml).
+# Modifier une valeur ici puis lancer `dvc repro` ne refait que les étapes concernées.
+
+features:
+  train_end: 2021        # dernière année d'entraînement (baselines)
+  val_year: 2022         # année de validation (baselines)
+
+entrainement:
+  plis: "2021,2022"      # années de validation glissante
+  test_debut: 2023       # le test commence à cette année (évalué une seule fois)
+  flaml_budget: 30       # secondes de recherche FLAML par pli
+
+qualite:                 # règle appliquée par Prefect avant la mise en production
+  mape_max: 6.0          # erreur moyenne maximale acceptée sur le test (%)
+  degradation_max_pct: 10  # le nouveau modèle ne doit pas être >10 % moins bon que la production
+  coherence_min: 0.99    # part minimale des sous-totaux officiels reproduits par le nettoyage

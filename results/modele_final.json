@@ -1,0 +1,18 @@
+{
+  "modele": "B3_moyenne_B1_B2",
+  "famille": "baseline",
+  "test_MAE_DH_m2": 132.55232455490975,
+  "test_RMSE_DH_m2": 193.46751323994332,
+  "test_MAPE_pct": 3.9530740057248983,
+  "test_MAE_DH_m2_2023": 153.31335694608504,
+  "test_RMSE_DH_m2_2023": 198.01684857945102,
+  "test_MAPE_pct_2023": 4.656263063495365,
+  "test_MAE_DH_m2_2024": 97.40501660636397,
+  "test_RMSE_DH_m2_2024": 185.51159670863285,
+  "test_MAPE_pct_2024": 2.762612862279461,
+  "test_MAPE_B1_tendance_serie": 4.110552986015609,
+  "test_MAPE_B2_tendance_nationale": 4.437270874054435,
+  "test_MAPE_B3_moyenne_B1_B2": 3.9530740057248983,
+  "run_id": "b3486889fce744ab82b543912a211075",
+  "version_registre": 3
+}

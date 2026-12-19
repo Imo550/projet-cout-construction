@@ -1,0 +1,23 @@
+{
+  "decision": "promu",
+  "version": "3",
+  "accepte": true,
+  "controles": {
+    "donnees_valides": true,
+    "mape_inf_6.0pct": true,
+    "au_moins_aussi_bon_que_B1": true
+  },
+  "candidat": {
+    "version": "3",
+    "modele": "B3_moyenne_B1_B2",
+    "test_MAPE": 3.9530740057248983,
+    "test_MAE": 132.55232455490975,
+    "B1_test_MAPE": 4.110552986015609,
+    "run_id": "b3486889fce744ab82b543912a211075"
+  },
+  "production_precedente": null,
+  "date": "2026-12-19T17:40:00",
+  "etapes_dvc_executees": [
+    "collecte"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Installer les dépendances",
+      "type": "shell",
+      "command": "\"${workspaceFolder}\\.venv\\Scripts\\python.exe\" -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "1 · Collecte des données",
+      "type": "shell",
+      "command": "\"${workspaceFolder}\\.venv\\Scripts\\python.exe\" src\\collect_data.py --materiaux",
+      "problemMatcher": []
+    },
+    {
+      "label": "Vérifier les données téléchargées",
+      "type": "shell",
+      "command": "\"${workspaceFolder}\\.venv\\Scripts\\python.exe\" -c \"import pathlib; [print(p) for p in sorted(pathlib.Path('data/raw').rglob('*')) if p.is_file()]; [print(f.name, sum(1 for _ in open(f, encoding='utf-8', errors='ignore')), 'lignes') for f in sorted(pathlib.Path('data/raw/cout').glob('*.csv'))]\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "Lancer les tests",
+      "type": "shell",
+      "command": "\"${workspaceFolder}\\.venv\\Scripts\\python.exe\" -m pytest -q",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

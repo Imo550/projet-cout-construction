@@ -1,0 +1,125 @@
+schema: '2.0'
+stages:
+  collecte:
+    cmd: python src/collect_data.py --materiaux
+    deps:
+    - path: src/collect_data.py
+      hash: md5
+      md5: bbd6e83e25ef10ae9fba58d0f76a5ecf
+      size: 5609
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 55772d4787274a2dc420e3d8679ce96d.dir
+      size: 29000367
+      nfiles: 39
+  inspection:
+    cmd: python src/inspect_data.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 55772d4787274a2dc420e3d8679ce96d.dir
+      size: 29000367
+      nfiles: 39
+    - path: src/inspect_data.py
+      hash: md5
+      md5: dadf796305df25550644614753f39a5c
+      size: 4476
+    outs:
+    - path: docs/inspection_donnees.md
+      hash: md5
+      md5: 9841514b35bd402d64f7a012c0bc1b86
+      size: 35189
+  nettoyage:
+    cmd: python src/clean_data.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 55772d4787274a2dc420e3d8679ce96d.dir
+      size: 29000367
+      nfiles: 39
+    - path: src/clean_data.py
+      hash: md5
+      md5: bcdf1214b4dc140a5ceb99e4a5bef9c7
+      size: 10638
+    outs:
+    - path: data/processed/couts_agglomerations.csv
+      hash: md5
+      md5: 24d34d04692a4ae8c938a2ffd57df935
+      size: 2891116
+    - path: data/processed/couts_regions.csv
+      hash: md5
+      md5: e2c885049df15e813df06eae1f730701
+      size: 571030
+    - path: data/processed/indices_agglomerations.csv
+      hash: md5
+      md5: fb068eaa7cd57e4d5c0670ad6b73ef51
+      size: 3175141
+    - path: data/processed/indices_regions.csv
+      hash: md5
+      md5: a647ebf824dd9ed92faacdb4052b8b67
+      size: 614156
+    - path: data/processed/rapport_nettoyage.json
+      hash: md5
+      md5: 752de9556ea32629810701f1cb955c09
+      size: 15238
+  features:
+    cmd: python src/build_features.py --train-end 2021 --val-year 2022
+    deps:
+    - path: data/processed/couts_agglomerations.csv
+      hash: md5
+      md5: 24d34d04692a4ae8c938a2ffd57df935
+      size: 2891116
+    - path: src/build_features.py
+      hash: md5
+      md5: dce605e6b6afb1b70c263e24b905872c
+      size: 6590
+    params:
+      params.yaml:
+        features:
+          train_end: 2021
+          val_year: 2022
+    outs:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 2f02b87edcd33386fcd67ce88f53336b
+      size: 433389
+    - path: results/baselines.json
+      hash: md5
+      md5: ded211dd86018a0303d5522f031b3934
+      size: 1731
+  entrainement:
+    cmd: python src/train_walkforward.py --plis 2021,2022 --test-debut 2023 
+      --flaml-budget 30
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 2f02b87edcd33386fcd67ce88f53336b
+      size: 433389
+    - path: src/models_custom.py
+      hash: md5
+      md5: 7e53cd03b6d726cac6f0ab41c04ae16c
+      size: 3605
+    - path: src/train_walkforward.py
+      hash: md5
+      md5: 84105b2342366e4c2b3aff9a4c092b8d
+      size: 9543
+    params:
+      params.yaml:
+        entrainement:
+          plis: 2021,2022
+          test_debut: 2023
+          flaml_budget: 30
+    outs:
+    - path: results/modele_final.json
+      hash: md5
+      md5: 513792dcf53feccb48bb5da41d7ff0c2
+      size: 696
+    - path: results/predictions_test.csv
+      hash: md5
+      md5: 291b27f5d33392e89c3f55fd78d476ea
+      size: 73669
+    - path: results/validation_glissante.json
+      hash: md5
+      md5: 72f8fcccf4bf38b5c1caaabaf2cdbf01
+      size: 4090

@@ -1,0 +1,6 @@
+# Règles de qualité du code vérifiées par GitHub Actions (ruff check)
+line-length = 120
+extend-exclude = ["notebooks", ".venv", "mlruns"]
+
+[lint]
+select = ["E", "F", "W", "I"]   # erreurs de style, bugs probables, imports triés

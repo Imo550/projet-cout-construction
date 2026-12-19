@@ -1,0 +1,568 @@
+{
+  "etapes": {
+    "fichiers_ignores": [],
+    "cout_agglomeration": {
+      "fichiers": [
+        {
+          "fichier": "cout\\cout_construction_02_oriental.csv",
+          "region_lue": "Oriental",
+          "lignes": 6144
+        },
+        {
+          "fichier": "cout\\cout_construction_03_fes_meknes.csv",
+          "region_lue": "Fès-Meknès",
+          "lignes": 6552
+        },
+        {
+          "fichier": "cout\\cout_construction_04_rabat_sale_kenitra.csv",
+          "region_lue": "Rabat-Salé-Kénitra",
+          "lignes": 5824
+        },
+        {
+          "fichier": "cout\\cout_construction_05_beni_mellal_khenifra.csv",
+          "region_lue": "Béni Mellal-Khénifra",
+          "lignes": 3640
+        },
+        {
+          "fichier": "cout\\cout_construction_06_casablanca_settat.csv",
+          "region_lue": "Casablanca-Settat",
+          "lignes": 6552
+        },
+        {
+          "fichier": "cout\\cout_construction_07_marrakech_safi.csv",
+          "region_lue": "Marrakech-Safi",
+          "lignes": 6656
+        },
+        {
+          "fichier": "cout\\cout_construction_09_souss_massa.csv",
+          "region_lue": "Souss-Massa",
+          "lignes": 4992
+        },
+        {
+          "fichier": "cout\\cout_construction_10_guelmim_oued_noun.csv",
+          "region_lue": "Guelmim-Oued Noun",
+          "lignes": 2912
+        },
+        {
+          "fichier": "cout\\cout_construction_11_laayoune_sakia_el_hamra.csv",
+          "region_lue": "Laâyoune-Sakia El Hamra",
+          "lignes": 3328
+        },
+        {
+          "fichier": "cout\\cout_construction_12_dakhla_oued_ed_dahab.csv",
+          "region_lue": "Dakhla-Oued Ed-Dahab",
+          "lignes": 1664
+        },
+        {
+          "fichier": "indice\\cout_construction_01_tanger_tetouan_al_hoceima.csv",
+          "region_lue": "Tanger-Tétouan-Al Hoceïma",
+          "lignes": 6656
+        }
+      ],
+      "lignes_brutes": 54920,
+      "lignes_total_ou_sous_total": 21789,
+      "non_disponible_ou_vide": 9352,
+      "zeros": 2079,
+      "lignes_finales": 21700,
+      "doublons_retires": 0,
+      "conflits_moyennes": 0
+    },
+    "cout_region": {
+      "fichiers": [
+        {
+          "fichier": "cout\\cout_construction_regions.csv",
+          "region_lue": null,
+          "lignes": 9504
+        }
+      ],
+      "lignes_brutes": 9504,
+      "lignes_total_ou_sous_total": 3764,
+      "non_disponible_ou_vide": 623,
+      "zeros": 0,
+      "lignes_finales": 5117,
+      "doublons_retires": 0,
+      "conflits_moyennes": 0
+    },
+    "indice_agglomeration": {
+      "fichiers": [
+        {
+          "fichier": "indice\\indice__01_tanger_tetouan_al_hoceima.csv",
+          "region_lue": "Tanger-Tétouan-Al Hoceïma",
+          "lignes": 6656
+        },
+        {
+          "fichier": "indice\\indice_cout05_beni_mellal_khenifra.csv",
+          "region_lue": "Béni Mellal-Khénifra",
+          "lignes": 3640
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_02_oriental.csv",
+          "region_lue": "Oriental",
+          "lignes": 6144
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_03_fes_meknes.csv",
+          "region_lue": "Fès-Meknès",
+          "lignes": 6552
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_04_rabat_sale_kenitra.csv",
+          "region_lue": "Rabat-Salé-Kénitra",
+          "lignes": 5824
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_06_casablanca_settat.csv",
+          "region_lue": "Casablanca-Settat",
+          "lignes": 6552
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_07_marrakech_safi.csv",
+          "region_lue": "Marrakech-Safi",
+          "lignes": 6656
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_08_draa_tafilalet.csv",
+          "region_lue": "Drâa-Tafilalet",
+          "lignes": 4160
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_09_souss_massa.csv",
+          "region_lue": "Souss-Massa",
+          "lignes": 4992
+        },
+        {
+          "fichier": "indice\\indice_cout_construction_10_guelmim_oued_noun.csv",
+          "region_lue": "Guelmim-Oued Noun",
+          "lignes": 2912
+        },
+        {
+          "fichier": "indice\\indice_cout_dakhla_oued_ed_dahab.csv",
+          "region_lue": "Dakhla-Oued Ed-Dahab",
+          "lignes": 1664
+        },
+        {
+          "fichier": "indice\\indice_cout_ion_11_laayoune_sakia_el_hamra.csv",
+          "region_lue": "Laâyoune-Sakia El Hamra",
+          "lignes": 3328
+        }
+      ],
+      "lignes_brutes": 59080,
+      "lignes_total_ou_sous_total": 23429,
+      "non_disponible_ou_vide": 11102,
+      "zeros": 1568,
+      "lignes_finales": 22981,
+      "doublons_retires": 0,
+      "conflits_moyennes": 0
+    },
+    "indice_region": {
+      "fichiers": [
+        {
+          "fichier": "indice\\indice_cout_construction_regions.csv",
+          "region_lue": null,
+          "lignes": 9504
+        }
+      ],
+      "lignes_brutes": 9504,
+      "lignes_total_ou_sous_total": 3764,
+      "non_disponible_ou_vide": 637,
+      "zeros": 0,
+      "lignes_finales": 5103,
+      "doublons_retires": 0,
+      "conflits_moyennes": 0
+    }
+  },
+  "controles": {
+    "cout_agglomeration_somme_vs_sous_totaux": {
+      "comparaisons": 3100,
+      "ecart_relatif_median": 0.0,
+      "part_ecart_inf_1pct": 1.0
+    },
+    "cout_region_somme_vs_sous_totaux": {
+      "comparaisons": 731,
+      "ecart_relatif_median": 0.0,
+      "part_ecart_inf_1pct": 1.0
+    },
+    "indice_agglomeration_valeurs_suspectes": {
+      "plage_attendue": [
+        30,
+        300
+      ],
+      "nombre": 66,
+      "exemples": [
+        {
+          "region": "Béni Mellal-Khénifra",
+          "lieu": "Khénifra",
+          "type": "Villa",
+          "standing": "Moyen Standing",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 310.55,
+          "fichier": "indice\\indice_cout05_beni_mellal_khenifra.csv"
+        },
+        {
+          "region": "Casablanca-Settat",
+          "lieu": "Benslimane",
+          "type": "Maison Marocaine",
+          "standing": "Economique",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 467.92,
+          "fichier": "indice\\indice_cout_construction_06_casablanca_settat.csv"
+        },
+        {
+          "region": "Casablanca-Settat",
+          "lieu": "Berrechid",
+          "type": "Maison Marocaine",
+          "standing": "Economique",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 352.5,
+          "fichier": "indice\\indice_cout_construction_06_casablanca_settat.csv"
+        },
+        {
+          "region": "Casablanca-Settat",
+          "lieu": "Mohammadia",
+          "type": "Maison Marocaine",
+          "standing": "Economique",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 403.11,
+          "fichier": "indice\\indice_cout_construction_06_casablanca_settat.csv"
+        },
+        {
+          "region": "Casablanca-Settat",
+          "lieu": "Mohammadia",
+          "type": "Maison Marocaine",
+          "standing": "Moyen Standing",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 384.67,
+          "fichier": "indice\\indice_cout_construction_06_casablanca_settat.csv"
+        }
+      ]
+    },
+    "indice_region_valeurs_suspectes": {
+      "plage_attendue": [
+        30,
+        300
+      ],
+      "nombre": 82,
+      "exemples": [
+        {
+          "region": "Guelmim-Oued Noun",
+          "type": "Maison Marocaine",
+          "standing": "Economique",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 386.75,
+          "fichier": "indice\\indice_cout_construction_regions.csv"
+        },
+        {
+          "region": "Guelmim-Oued Noun",
+          "type": "Maison Marocaine",
+          "standing": "Moyen Standing",
+          "corps_metier": "Autres travaux",
+          "annee": 2023,
+          "indice_base100_2017": 353.64,
+          "fichier": "indice\\indice_cout_construction_regions.csv"
+        },
+        {
+          "region": "Tanger-Tétouan-Al Hoceïma",
+          "type": "Immeuble",
+          "standing": "Economique",
+          "corps_metier": "Gros œuvre",
+          "annee": 2023,
+          "indice_base100_2017": 1590.62,
+          "fichier": "indice\\indice_cout_construction_regions.csv"
+        },
+        {
+          "region": "Tanger-Tétouan-Al Hoceïma",
+          "type": "Immeuble",
+          "standing": "Economique",
+          "corps_metier": "Gros œuvre",
+          "annee": 2024,
+          "indice_base100_2017": 1645.49,
+          "fichier": "indice\\indice_cout_construction_regions.csv"
+        },
+        {
+          "region": "Tanger-Tétouan-Al Hoceïma",
+          "type": "Immeuble",
+          "standing": "Economique",
+          "corps_metier": "Menuiserie bois, aluminium ou fer",
+          "annee": 2023,
+          "indice_base100_2017": 406.11,
+          "fichier": "indice\\indice_cout_construction_regions.csv"
+        }
+      ]
+    }
+  },
+  "couverture": {
+    "cout_agglomeration": {
+      "lignes": 21700,
+      "regions": [
+        "Béni Mellal-Khénifra",
+        "Casablanca-Settat",
+        "Dakhla-Oued Ed-Dahab",
+        "Fès-Meknès",
+        "Guelmim-Oued Noun",
+        "Laâyoune-Sakia El Hamra",
+        "Marrakech-Safi",
+        "Oriental",
+        "Rabat-Salé-Kénitra",
+        "Souss-Massa",
+        "Tanger-Tétouan-Al Hoceïma"
+      ],
+      "lieux": 70,
+      "annees_par_region": {
+        "Béni Mellal-Khénifra": [
+          2017,
+          2023
+        ],
+        "Casablanca-Settat": [
+          2017,
+          2023
+        ],
+        "Dakhla-Oued Ed-Dahab": [
+          2017,
+          2024
+        ],
+        "Fès-Meknès": [
+          2017,
+          2023
+        ],
+        "Guelmim-Oued Noun": [
+          2017,
+          2023
+        ],
+        "Laâyoune-Sakia El Hamra": [
+          2017,
+          2024
+        ],
+        "Marrakech-Safi": [
+          2017,
+          2024
+        ],
+        "Oriental": [
+          2017,
+          2024
+        ],
+        "Rabat-Salé-Kénitra": [
+          2017,
+          2024
+        ],
+        "Souss-Massa": [
+          2017,
+          2024
+        ],
+        "Tanger-Tétouan-Al Hoceïma": [
+          2017,
+          2024
+        ]
+      }
+    },
+    "cout_region": {
+      "lignes": 5117,
+      "regions": [
+        "Béni Mellal-Khénifra",
+        "Casablanca-Settat",
+        "Dakhla-Oued Ed-Dahab",
+        "Drâa-Tafilalet",
+        "Fès-Meknès",
+        "Guelmim-Oued Noun",
+        "Laâyoune-Sakia El Hamra",
+        "Marrakech-Safi",
+        "Oriental",
+        "Rabat-Salé-Kénitra",
+        "Souss-Massa",
+        "Tanger-Tétouan-Al Hoceïma"
+      ],
+      "lieux": null,
+      "annees_par_region": {
+        "Béni Mellal-Khénifra": [
+          2017,
+          2023
+        ],
+        "Casablanca-Settat": [
+          2017,
+          2023
+        ],
+        "Dakhla-Oued Ed-Dahab": [
+          2017,
+          2024
+        ],
+        "Drâa-Tafilalet": [
+          2017,
+          2024
+        ],
+        "Fès-Meknès": [
+          2017,
+          2023
+        ],
+        "Guelmim-Oued Noun": [
+          2017,
+          2023
+        ],
+        "Laâyoune-Sakia El Hamra": [
+          2017,
+          2024
+        ],
+        "Marrakech-Safi": [
+          2017,
+          2024
+        ],
+        "Oriental": [
+          2017,
+          2024
+        ],
+        "Rabat-Salé-Kénitra": [
+          2017,
+          2024
+        ],
+        "Souss-Massa": [
+          2017,
+          2024
+        ],
+        "Tanger-Tétouan-Al Hoceïma": [
+          2017,
+          2024
+        ]
+      }
+    },
+    "indice_agglomeration": {
+      "lignes": 22981,
+      "regions": [
+        "Béni Mellal-Khénifra",
+        "Casablanca-Settat",
+        "Dakhla-Oued Ed-Dahab",
+        "Drâa-Tafilalet",
+        "Fès-Meknès",
+        "Guelmim-Oued Noun",
+        "Laâyoune-Sakia El Hamra",
+        "Marrakech-Safi",
+        "Oriental",
+        "Rabat-Salé-Kénitra",
+        "Souss-Massa",
+        "Tanger-Tétouan-Al Hoceïma"
+      ],
+      "lieux": 75,
+      "annees_par_region": {
+        "Béni Mellal-Khénifra": [
+          2017,
+          2023
+        ],
+        "Casablanca-Settat": [
+          2017,
+          2023
+        ],
+        "Dakhla-Oued Ed-Dahab": [
+          2017,
+          2024
+        ],
+        "Drâa-Tafilalet": [
+          2017,
+          2024
+        ],
+        "Fès-Meknès": [
+          2017,
+          2023
+        ],
+        "Guelmim-Oued Noun": [
+          2017,
+          2023
+        ],
+        "Laâyoune-Sakia El Hamra": [
+          2017,
+          2024
+        ],
+        "Marrakech-Safi": [
+          2017,
+          2024
+        ],
+        "Oriental": [
+          2017,
+          2024
+        ],
+        "Rabat-Salé-Kénitra": [
+          2017,
+          2024
+        ],
+        "Souss-Massa": [
+          2017,
+          2024
+        ],
+        "Tanger-Tétouan-Al Hoceïma": [
+          2017,
+          2024
+        ]
+      }
+    },
+    "indice_region": {
+      "lignes": 5103,
+      "regions": [
+        "Béni Mellal-Khénifra",
+        "Casablanca-Settat",
+        "Dakhla-Oued Ed-Dahab",
+        "Drâa-Tafilalet",
+        "Fès-Meknès",
+        "Guelmim-Oued Noun",
+        "Laâyoune-Sakia El Hamra",
+        "Marrakech-Safi",
+        "Oriental",
+        "Rabat-Salé-Kénitra",
+        "Souss-Massa",
+        "Tanger-Tétouan-Al Hoceïma"
+      ],
+      "lieux": null,
+      "annees_par_region": {
+        "Béni Mellal-Khénifra": [
+          2017,
+          2023
+        ],
+        "Casablanca-Settat": [
+          2017,
+          2023
+        ],
+        "Dakhla-Oued Ed-Dahab": [
+          2017,
+          2024
+        ],
+        "Drâa-Tafilalet": [
+          2017,
+          2024
+        ],
+        "Fès-Meknès": [
+          2017,
+          2023
+        ],
+        "Guelmim-Oued Noun": [
+          2017,
+          2023
+        ],
+        "Laâyoune-Sakia El Hamra": [
+          2017,
+          2024
+        ],
+        "Marrakech-Safi": [
+          2017,
+          2024
+        ],
+        "Oriental": [
+          2017,
+          2024
+        ],
+        "Rabat-Salé-Kénitra": [
+          2017,
+          2024
+        ],
+        "Souss-Massa": [
+          2017,
+          2024
+        ],
+        "Tanger-Tétouan-Al Hoceïma": [
+          2017,
+          2024
+        ]
+      }
+    }
+  }
+}

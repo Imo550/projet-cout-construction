@@ -1,0 +1,74 @@
+# Pipeline reproductible du projet « coût de construction »
+#   dvc repro            → exécute seulement les étapes dont une entrée a changé
+#   dvc dag              → affiche le graphe des étapes
+#   dvc metrics show     → affiche les scores du modèle final
+#
+# collecte : relancée à chaque `dvc repro` (always_changed). Si le portail n'a rien
+# publié de nouveau, les fichiers téléchargés sont identiques et DVC ne refait PAS
+# les étapes suivantes. S'il y a de nouvelles données, tout est recalculé.
+
+stages:
+  collecte:
+    cmd: python src/collect_data.py --materiaux
+    deps:
+      - src/collect_data.py
+    outs:
+      - data/raw:
+          persist: true   # garde les fichiers existants si le portail est indisponible
+    always_changed: true
+
+  inspection:
+    cmd: python src/inspect_data.py
+    deps:
+      - src/inspect_data.py
+      - data/raw
+    outs:
+      - docs/inspection_donnees.md:
+          cache: false
+
+  nettoyage:
+    cmd: python src/clean_data.py
+    deps:
+      - src/clean_data.py
+      - data/raw
+    outs:
+      - data/processed/couts_agglomerations.csv
+      - data/processed/couts_regions.csv
+      - data/processed/indices_agglomerations.csv
+      - data/processed/indices_regions.csv
+      - data/processed/rapport_nettoyage.json:
+          cache: false
+
+  features:
+    cmd: >-
+      python src/build_features.py
+      --train-end ${features.train_end} --val-year ${features.val_year}
+    deps:
+      - src/build_features.py
+      - data/processed/couts_agglomerations.csv
+    params:
+      - features
+    outs:
+      - data/processed/features.csv
+      - results/baselines.json:
+          cache: false
+
+  entrainement:
+    cmd: >-
+      python src/train_walkforward.py
+      --plis ${entrainement.plis} --test-debut ${entrainement.test_debut}
+      --flaml-budget ${entrainement.flaml_budget}
+    deps:
+      - src/train_walkforward.py
+      - src/models_custom.py
+      - data/processed/features.csv
+    params:
+      - entrainement
+    outs:
+      - results/predictions_test.csv:
+          cache: false
+      - results/validation_glissante.json:
+          cache: false
+    metrics:
+      - results/modele_final.json:
+          cache: false

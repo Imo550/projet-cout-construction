@@ -1,0 +1,86 @@
+{
+  "B0_naif": {
+    "validation": {
+      "n": 406,
+      "MAE_DH_m2": 194.01,
+      "RMSE_DH_m2": 231.6,
+      "MAPE_pct": 5.938
+    },
+    "test": {
+      "n": 649,
+      "MAE_DH_m2": 157.49,
+      "RMSE_DH_m2": 227.56,
+      "MAPE_pct": 4.457
+    },
+    "test_par_annee": {
+      "2023": {
+        "n": 408,
+        "MAE_DH_m2": 164.73,
+        "RMSE_DH_m2": 238.01,
+        "MAPE_pct": 4.695
+      },
+      "2024": {
+        "n": 241,
+        "MAE_DH_m2": 145.23,
+        "RMSE_DH_m2": 208.7,
+        "MAPE_pct": 4.054
+      }
+    }
+  },
+  "B1_tendance_serie": {
+    "validation": {
+      "n": 406,
+      "MAE_DH_m2": 125.52,
+      "RMSE_DH_m2": 165.65,
+      "MAPE_pct": 3.865
+    },
+    "test": {
+      "n": 649,
+      "MAE_DH_m2": 140.2,
+      "RMSE_DH_m2": 219.99,
+      "MAPE_pct": 4.111
+    },
+    "test_par_annee": {
+      "2023": {
+        "n": 408,
+        "MAE_DH_m2": 151.91,
+        "RMSE_DH_m2": 210.02,
+        "MAPE_pct": 4.53
+      },
+      "2024": {
+        "n": 241,
+        "MAE_DH_m2": 120.38,
+        "RMSE_DH_m2": 235.9,
+        "MAPE_pct": 3.4
+      }
+    }
+  },
+  "B2_tendance_nationale": {
+    "validation": {
+      "n": 406,
+      "MAE_DH_m2": 135.67,
+      "RMSE_DH_m2": 154.92,
+      "MAPE_pct": 4.234
+    },
+    "test": {
+      "n": 649,
+      "MAE_DH_m2": 145.6,
+      "RMSE_DH_m2": 194.13,
+      "MAPE_pct": 4.437
+    },
+    "test_par_annee": {
+      "2023": {
+        "n": 408,
+        "MAE_DH_m2": 173.08,
+        "RMSE_DH_m2": 210.72,
+        "MAPE_pct": 5.398
+      },
+      "2024": {
+        "n": 241,
+        "MAE_DH_m2": 99.08,
+        "RMSE_DH_m2": 162.23,
+        "MAPE_pct": 2.812
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Dépendances installées par GitHub Actions (sans les outils d'exploration ni Prefect)
+requests
+pandas
+numpy
+openpyxl
+xlrd
+pyyaml
+scikit-learn
+mlflow>=3.0
+flaml[automl]
+dvc
+pytest
+ruff

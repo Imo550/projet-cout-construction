@@ -1,0 +1,22 @@
+# --- Données ---
+requests
+pandas
+numpy
+openpyxl          # lecture des .xlsx (prix des matériaux)
+xlrd              # lecture des anciens .xls
+pyyaml
+# --- Exploration ---
+matplotlib
+seaborn
+jupyter
+ipykernel
+# --- Modélisation ---
+scikit-learn
+mlflow>=3.0
+flaml[automl]
+# --- Pipeline MLOps ---
+dvc
+prefect
+# --- Qualité ---
+pytest
+ruff

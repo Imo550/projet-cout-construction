@@ -1,0 +1,15 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+.env
+# Données (versionnées plus tard avec DVC, pas avec Git)
+# Expériences / artefacts
+mlruns/
+mlartifacts/
+*.pkl
+*.joblib
+# Notebooks
+.ipynb_checkpoints/
+mlflow.db
+mlruns/
